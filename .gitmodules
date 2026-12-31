@@ -1,0 +1,3 @@
+[submodule "connkit"]
+	path = connkit
+	url = https://github.com/ConnKit/connkit.git

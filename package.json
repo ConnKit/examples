@@ -1,0 +1,13 @@
+{
+  "name": "connkit-examples",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "packageManager": "pnpm@12.25.1",
+  "scripts": {
+    "setup": "pnpm install --frozen-lockfile && pnpm -C connkit install --frozen-lockfile",
+    "build": "pnpm -C connkit exec turbo run build --filter=\"./examples/*\" && node build.mjs",
+    "deploy": "./deploy.sh"
+  },
+  "devDependencies": { "wrangler": "4.177.0" }
+}

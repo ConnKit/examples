@@ -1,0 +1,10 @@
+{
+  "endpoint": "https://relay.connkit.dev",
+  "domain": "examples.connkit.dev",
+  "samples": [
+    { "name": "buzzer", "title": "Buzzer", "about": "The host opens a round and the first valid buzz wins. It can allow for each phone's network delay.", "shows": "Typed events, order of arrival, timing" },
+    { "name": "voting", "title": "Voting", "about": "Ask a question with several answers and show the result. The relay counts the votes, so a crowd costs the host page nothing.", "shows": "Polls and shared state" },
+    { "name": "suggestions", "title": "Suggestions", "about": "Everyone sends in written ideas, and the host reads them page by page.", "shows": "Written answers, kept until the host asks" },
+    { "name": "cards", "title": "Cards", "about": "Everyone plays a card face down and the highest one takes the trick. Each phone shows its own hand. A second device can take over as the host in the middle of a game.", "shows": "Private messages, recovery, React" }
+  ]
+}
