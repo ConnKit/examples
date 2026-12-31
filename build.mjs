@@ -3,7 +3,9 @@ import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 /** Puts every sample, built in connkit/examples, into dist with the relay it uses, and one overview page. Each becomes a Worker without a script. */
 const { endpoint, domain, samples } = JSON.parse(await readFile("samples.json", "utf8"));
 const escape = (text) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;");
-const HEADERS = "/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n";
+// no-transform keeps Cloudflare from adding its analytics script to the pages.
+const PAGE = "  Cache-Control: public, max-age=0, must-revalidate, no-transform\n";
+const HEADERS = `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/\n${PAGE}/join/\n${PAGE}`;
 
 await rm("dist", { recursive: true, force: true });
 
