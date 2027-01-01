@@ -1,8 +1,7 @@
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 
-/** Puts every sample, built in connkit/examples, into dist with the relay it uses, and one overview page. Each becomes a Worker without a script. */
-const { endpoint, domain, samples } = JSON.parse(await readFile("samples.json", "utf8"));
-const escape = (text) => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;");
+/** Puts every sample, built in connkit/examples, into dist with the relay it uses, and a redirect to the overview. Each becomes a Worker without a script. */
+const { endpoint, domain, overview, samples } = JSON.parse(await readFile("samples.json", "utf8"));
 // no-transform keeps Cloudflare from adding its analytics script to the pages.
 const PAGE = "  Cache-Control: public, max-age=0, must-revalidate, no-transform\n";
 const HEADERS = `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n/\n${PAGE}/join/\n${PAGE}`;
@@ -33,13 +32,12 @@ for (const { name } of samples) await site(`example-${name}`, `${name}.${domain}
   }
 });
 
+// The overview of the samples is a page of the documentation.
 await site("examples", domain, async (files) => {
-  await cp("site", files, { recursive: true });
-  const list = samples.map(({ name, title, about, shows }) => `    <li>
-      <h2><a href="https://${name}.${domain}/">${escape(title)}</a></h2>
-      <p>${escape(about)}</p>
-      <p class="shows">${escape(shows)}. <a href="https://github.com/ConnKit/connkit/tree/main/examples/${name}/src">Read the source</a></p>
-    </li>`).join("\n");
-  const page = await readFile("site/index.html", "utf8");
-  await writeFile(`${files}/index.html`, page.replace("<!-- samples -->", list));
+  await writeFile(`${files}/_redirects`, `/* ${overview} 301\n`);
+  await writeFile(`${files}/index.html`, `<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ConnKit examples</title>
+<link rel="canonical" href="${overview}"><meta http-equiv="refresh" content="0; url=${overview}">
+<p>The examples are listed at <a href="${overview}">connkit.dev</a>.</p></html>
+`);
 });
